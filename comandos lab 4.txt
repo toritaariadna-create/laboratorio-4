@@ -1,0 +1,41 @@
+PRACTICA 1 - COMANDOS UTILIZADOS
+
+sudo dnf install httpd -y
+sudo systemctl start httpd
+sudo systemctl enable httpd
+sudo firewall-cmd --permanent --add-service=http
+sudo firewall-cmd --reload
+sudo mkdir /var/www/hola
+sudo nano /var/www/hola/index.html
+sudo nano /etc/httpd/conf.d/hola.conf
+sudo mkdir /var/www/misitio
+sudo nano /var/www/misitio/index.html
+sudo nano /etc/httpd/conf/httpd.conf
+Listen 8080
+sudo nano /etc/httpd/conf.d/misitio.conf
+sudo firewall-cmd --permanent --add-port=8080/tcp
+sudo firewall-cmd --reload
+sudo systemctl restart httpd
+sudo ss -tulnp | grep httpd
+
+PRACTICA 2 - COMANDOS UTILIZADOS
+
+sudo dnf install postfix mail -y
+sudo systemctl start postfix
+sudo systemctl enable postfix
+systemctl status postfix
+echo "Ariadna Torres - Matricula 2024_0289" | mail -s "MambruSeFueALaGuerra" opelegrino@itla.edu.do
+
+PRACTICA 3 - COMANDOS UTILIZADOS
+
+sudo dnf install cups -y
+sudo systemctl start cups
+sudo systemctl enable cups
+sudo firewall-cmd --permanent --add-service=ipp
+sudo firewall-cmd --reload
+sudo dnf install cups-pdf -y
+sudo systemctl restart cups
+systemctl status cups
+listen 0.0.0.0:631
+ip a
+http://IP_DEL_SERVIDOR:631
